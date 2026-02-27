@@ -1,62 +1,322 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Douglas</title>
-  <link rel="stylesheet" href="style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>394 Douglass Street — Offer Summary</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#101827;--surface:#1a2332;--card:#1e2a3a;--card-border:#2d3b4e;
+  --ink:#f1f5f9;--text:#c1cdd9;--muted:#7e8fa3;--faint:#4a5b6e;
+  --green:#34d399;--green-dim:#0d9060;--green-bg:rgba(52,211,153,.08);--green-border:rgba(52,211,153,.18);
+  --line:rgba(255,255,255,.07);
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'Space Grotesk',sans-serif;background:var(--bg);color:var(--text);-webkit-font-smoothing:antialiased;line-height:1.55;}
+/* Layout */
+.layout{display:flex;min-height:100vh;}
+/* Sidebar */
+.sidebar{width:240px;background:var(--surface);border-right:1px solid var(--line);padding:32px 0;position:fixed;top:0;left:0;height:100vh;display:flex;flex-direction:column;z-index:10;}
+.sb-brand{padding:0 24px 28px;border-bottom:1px solid var(--line);}
+.sb-tag{font-size:9px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--green);margin-bottom:6px;}
+.sb-price{font-size:28px;font-weight:700;color:var(--ink);letter-spacing:-.03em;}
+.sb-addr{font-size:11px;color:var(--faint);margin-top:2px;}
+.sb-nav{padding:20px 0;flex:1;}
+.sb-btn{display:block;width:100%;text-align:left;padding:10px 24px;font-family:inherit;font-size:12px;font-weight:600;color:var(--muted);background:none;border:none;cursor:pointer;border-left:2px solid transparent;transition:all .15s;}
+.sb-btn:hover{color:var(--ink);background:rgba(255,255,255,.02);}
+.sb-btn.on{color:var(--green);border-left-color:var(--green);background:var(--green-bg);}
+.sb-footer{padding:16px 24px;border-top:1px solid var(--line);}
+.sb-footer div{font-size:10px;color:var(--faint);line-height:1.4;}
+/* Main */
+.main{margin-left:240px;flex:1;padding:36px 40px 80px;max-width:760px;}
+.panel{display:none;}.panel.on{display:block;}
+/* Mobile */
+.mob-head{display:none;background:var(--surface);padding:20px 20px 0;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:10;}
+.mob-brand{margin-bottom:14px;}
+.mob-tabs{display:flex;gap:0;overflow-x:auto;padding-bottom:0;}
+.mob-tab{padding:10px 14px;font-size:10px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);cursor:pointer;border:none;background:none;border-bottom:2px solid transparent;white-space:nowrap;}
+.mob-tab.on{color:var(--green);border-bottom-color:var(--green);}
+/* Prose — Memo style adapted to dark */
+.prose{margin-bottom:40px;}
+.prose-tag{font-size:9px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--green);margin-bottom:8px;}
+.prose h2{font-family:'Newsreader',serif;font-size:28px;font-weight:500;color:var(--ink);letter-spacing:-.02em;line-height:1.25;margin-bottom:14px;font-style:italic;}
+.prose p{font-size:15px;line-height:1.75;margin-bottom:14px;color:var(--text);}
+.prose p:last-child{margin-bottom:0;}
+.prose b,.prose strong{font-weight:600;color:var(--ink);}
+/* Accent box */
+.accent{background:var(--green-bg);border-left:3px solid var(--green);border-radius:0 8px 8px 0;padding:16px 20px;margin:20px 0;font-size:14px;line-height:1.65;color:var(--green);}
+.accent b{font-weight:700;}
+/* Separator */
+.sep{padding:0 0 40px;margin-bottom:40px;border-bottom:1px solid var(--line);position:relative;text-align:center;}
+.sep::before{content:'◆';font-size:7px;color:var(--faint);position:absolute;bottom:-4px;left:50%;transform:translateX(-50%);background:var(--bg);padding:0 12px;}
+/* Big stats row */
+.bigs{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:32px;}
+.big{background:var(--card);border:1px solid var(--card-border);border-radius:10px;padding:18px 14px;text-align:center;}
+.big-val{font-size:26px;font-weight:700;color:var(--green);letter-spacing:-.03em;}
+.big-label{font-size:9px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-top:2px;}
+.big-note{font-size:10px;color:var(--faint);margin-top:3px;}
+/* Section heading */
+.sh{margin-bottom:20px;}
+.sh h2{font-size:22px;font-weight:700;color:var(--ink);letter-spacing:-.03em;}
+.sh p{font-size:13px;color:var(--muted);margin-top:3px;}
+/* Card */
+.card{background:var(--card);border:1px solid var(--card-border);border-radius:10px;overflow:hidden;margin-bottom:14px;}
+.card-h{padding:14px 18px 10px;font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--faint);border-bottom:1px solid var(--line);}
+.card-b{padding:16px 18px;}
+/* Benefit */
+.ben{display:flex;gap:14px;padding:14px 0;border-bottom:1px solid var(--line);}
+.ben:last-child{border-bottom:none;}
+.ben-n{width:28px;height:28px;border-radius:50%;background:var(--green-bg);border:1px solid var(--green-border);color:var(--green);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;flex-shrink:0;margin-top:1px;}
+.ben-t{font-size:14px;font-weight:700;color:var(--ink);margin-bottom:2px;}
+.ben-d{font-size:12.5px;color:var(--muted);line-height:1.5;}
+/* Callout */
+.co{padding:14px 16px;border-radius:8px;font-size:13px;line-height:1.55;}
+.co b{font-weight:600;}
+.co-g{background:var(--green-bg);border:1px solid var(--green-border);color:var(--green);}
+/* Ready badges */
+.rbadges{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px;}
+.rb{padding:14px 16px;border-radius:8px;background:var(--green-bg);border:1px solid var(--green-border);}
+.rb-t{font-size:12px;font-weight:700;color:var(--green);}
+.rb-d{font-size:11px;color:rgba(52,211,153,.6);margin-top:3px;line-height:1.4;}
+/* KV */
+.kv{display:flex;gap:14px;padding:11px 0;border-bottom:1px solid var(--line);}
+.kv:last-child{border-bottom:none;}
+.kv-l{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--faint);width:110px;flex-shrink:0;padding-top:2px;}
+.kv-v{font-size:13px;line-height:1.5;flex:1;}
+.kv-v strong{font-weight:600;color:var(--ink);}
+/* Two cols */
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px;}
+/* Scope */
+.si{display:flex;gap:8px;padding:5px 0;font-size:12px;align-items:flex-start;}
+.si-dot{width:5px;height:5px;border-radius:50%;margin-top:7px;flex-shrink:0;}
+.si-dot.g{background:var(--green);}.si-dot.m{background:var(--faint);}
+.si strong{font-weight:600;color:var(--ink);}
+.si .sub{display:block;font-size:10.5px;color:var(--faint);margin-top:1px;}
+/* Timeline */
+.tl{display:flex;gap:14px;padding:12px 0;border-bottom:1px solid var(--line);}
+.tl:last-child{border-bottom:none;}
+.tl-d{font-size:11px;font-weight:700;color:var(--green);width:110px;flex-shrink:0;padding-top:2px;}
+.tl-t{font-size:13px;font-weight:700;color:var(--ink);}
+.tl-x{font-size:12px;color:var(--muted);margin-top:1px;}
+/* Flow */
+.flow{display:flex;align-items:center;gap:0;overflow-x:auto;}
+.fl{flex:1;min-width:105px;text-align:center;padding:10px 6px;border-radius:6px;background:var(--surface);border:1px solid var(--card-border);}
+.fl-n{font-size:9px;font-weight:700;color:var(--faint);}
+.fl-l{font-size:11px;font-weight:700;color:var(--ink);}
+.fl-d{font-size:9.5px;color:var(--faint);margin-top:1px;}
+.fl-a{font-size:14px;color:var(--faint);padding:0 2px;flex-shrink:0;}
+/* CTA */
+.cta{background:var(--green-bg);border:1px solid var(--green-border);border-radius:10px;padding:28px 24px;text-align:center;}
+.cta h2{font-family:'Newsreader',serif;font-size:20px;font-weight:500;color:var(--green);font-style:italic;margin-bottom:5px;}
+.cta p{font-size:12.5px;color:rgba(52,211,153,.5);max-width:480px;margin:0 auto;line-height:1.55;}
+@media(max-width:768px){
+  .sidebar{display:none;}
+  .mob-head{display:block;}
+  .main{margin-left:0;padding:24px 20px 80px;}
+  .bigs{grid-template-columns:1fr;}
+  .rbadges,.cols{grid-template-columns:1fr;}
+  .flow{flex-direction:column;}.fl-a{transform:rotate(90deg);}
+}
+</style>
 </head>
 <body>
-  <header>
-    <nav>
-      <div class="logo">Douglas</div>
-      <ul class="nav-links">
-        <li><a href="#about">About</a></li>
-        <li><a href="#features">Features</a></li>
-        <li><a href="#contact">Contact</a></li>
-      </ul>
-    </nav>
-  </header>
-
-  <main>
-    <section class="hero">
-      <h1>Welcome to Douglas</h1>
-      <p>A simple, elegant project built to get things done.</p>
-      <a href="#about" class="btn">Learn More</a>
-    </section>
-
-    <section id="about" class="about">
-      <h2>About</h2>
-      <p>Douglas is a modern project that focuses on simplicity and clarity. We believe great things come from clean foundations.</p>
-    </section>
-
-    <section id="features" class="features">
-      <h2>Features</h2>
-      <div class="feature-grid">
-        <div class="feature-card">
-          <h3>Fast</h3>
-          <p>Optimized for speed and performance from the ground up.</p>
-        </div>
-        <div class="feature-card">
-          <h3>Simple</h3>
-          <p>Clean design with no unnecessary complexity.</p>
-        </div>
-        <div class="feature-card">
-          <h3>Reliable</h3>
-          <p>Built on solid foundations you can depend on.</p>
-        </div>
+<div class="layout">
+<!-- SIDEBAR -->
+<div class="sidebar">
+  <div class="sb-brand">
+    <div class="sb-tag">Offer Summary</div>
+    <div class="sb-price">$5,750,000</div>
+    <div class="sb-addr">394 Douglass St, Brooklyn</div>
+  </div>
+  <div class="sb-nav">
+    <button class="sb-btn on" onclick="go('overview',this,'sb-btn')">Overview</button>
+    <button class="sb-btn" onclick="go('why',this,'sb-btn')">Why This Works</button>
+    <button class="sb-btn" onclick="go('ready',this,'sb-btn')">Buyer Readiness</button>
+    <button class="sb-btn" onclick="go('terms',this,'sb-btn')">Terms &amp; Payment</button>
+    <button class="sb-btn" onclick="go('scope',this,'sb-btn')">Scope &amp; Timeline</button>
+  </div>
+  <div class="sb-footer"><div>Prepared February 2026<br>Full asking &middot; Pre-qualified</div></div>
+</div>
+<!-- MOBILE HEADER -->
+<div class="mob-head">
+  <div class="mob-brand">
+    <div style="font-size:9px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--green);">Offer Summary</div>
+    <div style="font-size:24px;font-weight:700;color:var(--ink);letter-spacing:-.03em;">$5,750,000</div>
+    <div style="font-size:11px;color:var(--faint);">394 Douglass St, Brooklyn</div>
+  </div>
+  <div class="mob-tabs">
+    <button class="mob-tab on" onclick="go('overview',this,'mob-tab')">Overview</button>
+    <button class="mob-tab" onclick="go('why',this,'mob-tab')">Why</button>
+    <button class="mob-tab" onclick="go('ready',this,'mob-tab')">Readiness</button>
+    <button class="mob-tab" onclick="go('terms',this,'mob-tab')">Terms</button>
+    <button class="mob-tab" onclick="go('scope',this,'mob-tab')">Scope</button>
+  </div>
+</div>
+<!-- MAIN -->
+<div class="main">
+<!-- OVERVIEW -->
+<div id="p-overview" class="panel on">
+  <div class="prose">
+    <div class="prose-tag">The Offer</div>
+    <h2>Full price. Pre-qualified. Ready to close.</h2>
+    <p>We are offering <b>$5,750,000</b>&mdash;your full asking price&mdash;for 394 Douglass Street. We are pre-qualified and intend to finance at 70% LTV. Our deposit of <b>$575,000</b> goes into escrow at signing&mdash;dedicated capital available to fund material and appliance purchases as our design selections take shape.</p>
+    <p>The base price includes a <b>$150,000 Finishing Credit</b> for materials&mdash;your existing finishing budget redirected to our selections. If our choices exceed that amount, the purchase price <b>increases dollar-for-dollar</b> through the <b>Additional Design Budget</b>. Every dollar we spend above the credit <b>increases your sale price</b>, funded by draws from the deposit.</p>
+  </div>
+  <div class="card">
+    <div class="card-h">Key Terms</div>
+    <div class="card-b" style="padding-top:4px;">
+      <div class="kv"><div class="kv-l">Purchase Price</div><div class="kv-v"><strong>$5,750,000</strong> (full asking). May increase if buyer utilizes the Additional Design Budget.</div></div>
+      <div class="kv"><div class="kv-l">Deposit</div><div class="kv-v"><strong>$575,000</strong> (10%) in escrow at signing. Seller draws as buyer-directed costs exceed the Finishing Credit.</div></div>
+      <div class="kv"><div class="kv-l">Finishing Credit</div><div class="kv-v"><strong>$150,000</strong> included in base price&mdash;seller's existing finishing budget. Overages increase PP dollar-for-dollar.</div></div>
+      <div class="kv"><div class="kv-l">Appliances</div><div class="kv-v">Buyer selects. Seller procures and installs. Cost flows through Finishing Credit, then deposit draws for overages.</div></div>
+      <div class="kv"><div class="kv-l">Labor</div><div class="kv-v">All installation at seller's cost. Same scope&mdash;buyer's spec.</div></div>
+      <div class="kv"><div class="kv-l">Design Period</div><div class="kv-v">Signing through <strong>mid-May 2026</strong>. ~2 months&mdash;the industry-standard minimum for a 4-story design scope.</div></div>
+      <div class="kv"><div class="kv-l">Target Close</div><div class="kv-v"><strong>August 31, 2026.</strong> Hard deadline September 30.</div></div>
+      <div class="kv"><div class="kv-l">Due Diligence</div><div class="kv-v">Independent inspection and seller references to be completed pre-signing (preferred) or post-signing with deposit remaining fully refundable until satisfied.</div></div>
+      <div class="kv"><div class="kv-l">Financing</div><div class="kv-v">70% LTV. Pre-qualification provided.</div></div>
+    </div>
+  </div>
+  <div class="sep" style="margin-top:40px;"></div>
+  <div class="prose">
+    <div class="prose-tag">Why This Deal Works for You</div>
+    <h2>You finish the home. We choose the finishes. The deposit funds it.</h2>
+    <p>You complete the finishing work on 394 Douglass using your existing team&mdash;the same work you were already planning. The difference is that we provide the design specifications and material selections, and you execute to our spec rather than your original plan.</p>
+    <p>The $150,000 Finishing Credit covers the first tranche of material and appliance purchases&mdash;your existing finishing budget. As our selections exceed that amount, you <b>draw from the deposit on a rolling basis</b> against invoices and purchase orders. You always have cash in hand before you need to spend it. You never use your own money on the buyer's custom choices. All installation labor remains at your cost&mdash;the same labor scope you were already carrying.</p>
+    <p>We have already <b>retained an interior designer</b>, reviewed kitchen configurations with multiple vendors, and scoped built-in designs with fabricators. The two-month design period is the <b>industry-standard professional minimum</b> for a project of this scope. You receive one complete spec before construction resumes&mdash;no mid-build changes, no scope creep.</p>
+    <div class="accent"><b>Key point:</b> You retain full control over labor and construction. No outside GC, no split authority. You manage the build. Our interior designer visits weekly to verify spec compliance&mdash;that's quality assurance, not interference.</div>
+  </div>
+  <div class="cta" style="margin-top:36px;">
+    <h2>Full price. Capital on tap. Ready to close.</h2>
+    <p>A prepared buyer offering full asking with upside potential. The seller does the same work, to a different spec, with dedicated working capital disbursed as needed. Minimal risk, maximum certainty.</p>
+  </div>
+</div>
+<!-- WHY THIS WORKS -->
+<div id="p-why" class="panel">
+  <div class="sh"><h2>What This Means for You</h2></div>
+  <div class="card">
+    <div class="card-b" style="padding-top:6px;">
+      <div class="ben"><div class="ben-n">1</div><div><div class="ben-t">Full Asking Price &mdash; With Upside</div><div class="ben-d">$5.75M base. Purchase price increases dollar-for-dollar if buyer utilizes the Additional Design Budget.</div></div></div>
+      <div class="ben"><div class="ben-n">2</div><div><div class="ben-t">Dedicated Capital on Tap</div><div class="ben-d">$575K in escrow at signing. You draw as costs exceed the Finishing Credit&mdash;submit invoices, get paid. No out-of-pocket on custom selections.</div></div></div>
+      <div class="ben"><div class="ben-n">3</div><div><div class="ben-t">You Retain Full Control</div><div class="ben-d">You manage all labor and construction. No outside GC. No split authority. Buyer provides the spec; you build it.</div></div></div>
+      <div class="ben"><div class="ben-n">4</div><div><div class="ben-t">Same Work, Different Spec</div><div class="ben-d">You were going to finish this home regardless. This redirects finishing to the buyer's design, funded by the buyer's deposit.</div></div></div>
+      <div class="ben"><div class="ben-n">5</div><div><div class="ben-t">One Complete Spec Before You Start</div><div class="ben-d">Comprehensive Design Specification Package delivered before construction. No mid-build changes. No scope creep.</div></div></div>
+      <div class="ben"><div class="ben-n">6</div><div><div class="ben-t">Your Downside Is Covered</div><div class="ben-d">Buyer reimburses your carry at up to $15K/month for any buyer delays past September 30.</div></div></div>
+    </div>
+  </div>
+  <div class="co co-g"><b>Bottom line:</b> Full asking or higher. Deposit in escrow with draws available as you need them. Same work, different spec, funded by buyer. Buyer selects everything&mdash;materials, appliances, built-ins. You procure and install. Buyer assumes risk. You keep control.</div>
+</div>
+<!-- BUYER READINESS -->
+<div id="p-ready" class="panel">
+  <div class="sh"><h2>This Isn't a Standing Start</h2><p>The buyer has already invested significant time and money preparing.</p></div>
+  <div class="rbadges">
+    <div class="rb"><div class="rb-t">&#x2713; Interior Designer Retained</div><div class="rb-d">Multiple firms interviewed. Designer selected and ready to begin on day one of signing.</div></div>
+    <div class="rb"><div class="rb-t">&#x2713; Kitchen Design Reviewed</div><div class="rb-d">Configurations and cabinetry explored with multiple vendors and suppliers.</div></div>
+    <div class="rb"><div class="rb-t">&#x2713; Built-Ins Explored</div><div class="rb-d">Closets, media walls, millwork scoped and priced with fabricators.</div></div>
+    <div class="rb"><div class="rb-t">&#x2713; Pre-Qualified</div><div class="rb-d">Evidence of qualification provided. 70% LTV financing.</div></div>
+  </div>
+  <div class="co co-g">The buyer has done the preparation. Designer retained. Vendors consulted. Financing secured. The two-month design period is a professional requirement, not a negotiating position&mdash;and it ensures the seller receives one complete spec before construction resumes.</div>
+</div>
+<!-- TERMS -->
+<div id="p-terms" class="panel">
+  <div class="sh"><h2>Terms &amp; Payment</h2></div>
+  <div class="card">
+    <div class="card-h">Deal Terms</div>
+    <div class="card-b" style="padding-top:4px;">
+      <div class="kv"><div class="kv-l">Purchase Price</div><div class="kv-v"><strong>$5,750,000</strong> (full asking). May increase if buyer utilizes the Additional Design Budget.</div></div>
+      <div class="kv"><div class="kv-l">Deposit</div><div class="kv-v"><strong>$575,000</strong> (10%) in escrow at signing. Seller draws as buyer-directed costs exceed Finishing Credit.</div></div>
+      <div class="kv"><div class="kv-l">Finishing Credit</div><div class="kv-v"><strong>$150,000</strong> included in base price. Overages increase PP dollar-for-dollar via the Additional Design Budget.</div></div>
+      <div class="kv"><div class="kv-l">Appliances</div><div class="kv-v">Buyer selects. Seller procures and installs. Cost funded by Finishing Credit first, then deposit draws for overages.</div></div>
+      <div class="kv"><div class="kv-l">Labor</div><div class="kv-v">All installation at seller's cost. Same scope&mdash;buyer's spec.</div></div>
+      <div class="kv"><div class="kv-l">Design Stop</div><div class="kv-v">Through <strong>mid-May 2026</strong>. ~2 months. Industry standard.</div></div>
+      <div class="kv"><div class="kv-l">Price Lock</div><div class="kv-v"><strong>May 30, 2026.</strong></div></div>
+      <div class="kv"><div class="kv-l">CO</div><div class="kv-v">Seller obtains all COs prior to closing.</div></div>
+      <div class="kv"><div class="kv-l">Target Close</div><div class="kv-v"><strong>August 31, 2026.</strong></div></div>
+      <div class="kv"><div class="kv-l">Hard Deadline</div><div class="kv-v"><strong>September 30.</strong> Buyer covers carry up to $15K/mo.</div></div>
+      <div class="kv"><div class="kv-l">Due Diligence</div><div class="kv-v">Pre-signing: independent inspection (PE, at buyer&#x2019;s cost) and seller provides references from 3+ prior purchasers. If completed post-signing, refundable deposit stays refundable until buyer is satisfied.</div></div>
+      <div class="kv"><div class="kv-l">Warranty</div><div class="kv-v">Per NY statutory (Article 36-B). Details in PSA.</div></div>
+      <div class="kv"><div class="kv-l">Financing</div><div class="kv-v">70% LTV. Pre-qualification provided.</div></div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-h">Payment Flow</div>
+    <div class="card-b">
+      <div class="flow">
+        <div class="fl"><div class="fl-n">Signing</div><div class="fl-l">$575K to escrow</div><div class="fl-d">Full deposit</div></div>
+        <div class="fl-a">&rarr;</div>
+        <div class="fl"><div class="fl-n">Build</div><div class="fl-l">WC disbursed</div><div class="fl-d">As costs exceed FC</div></div>
+        <div class="fl-a">&rarr;</div>
+        <div class="fl"><div class="fl-n">May 30</div><div class="fl-l">Price locked</div><div class="fl-d">$5.75M+</div></div>
+        <div class="fl-a">&rarr;</div>
+        <div class="fl" style="background:var(--green-bg);border-color:var(--green-border);"><div class="fl-n">Close</div><div class="fl-l" style="color:var(--green);">Balance paid</div><div class="fl-d">Final PP</div></div>
       </div>
-    </section>
-
-    <section id="contact" class="contact">
-      <h2>Get in Touch</h2>
-      <p>Interested in learning more? Reach out and say hello.</p>
-      <a href="mailto:hello@example.com" class="btn">Contact Us</a>
-    </section>
-  </main>
-
-  <footer>
-    <p>&copy; 2026 Douglas. All rights reserved.</p>
-  </footer>
+    </div>
+  </div>
+</div>
+<!-- SCOPE & TIMELINE -->
+<div id="p-scope" class="panel">
+  <div class="sh"><h2>Scope &amp; Timeline</h2></div>
+  <div class="cols">
+    <div class="card">
+      <div class="card-h">Seller Handles</div>
+      <div class="card-b">
+        <div class="si"><div class="si-dot g"></div><div><strong>All installation labor</strong><span class="sub">Tile, cabinetry, millwork, plumbing, electrical, painting</span></div></div>
+        <div class="si"><div class="si-dot g"></div><div><strong>Appliance procurement &amp; installation</strong><span class="sub">Buyer selects. Seller orders and installs.</span></div></div>
+        <div class="si"><div class="si-dot g"></div><div><strong>Built-in installation</strong><span class="sub">Buyer fabricates. Seller installs.</span></div></div>
+        <div class="si"><div class="si-dot g"></div><div><strong>Minor modifications</strong><span class="sub">Non-structural. Within permits.</span></div></div>
+        <div class="si"><div class="si-dot g"></div><div><strong>Material procurement</strong><span class="sub">From buyer deposit.</span></div></div>
+        <div class="si"><div class="si-dot g"></div><div><strong>Permits &amp; CO</strong></div></div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-h">Buyer Handles</div>
+      <div class="card-b">
+        <div class="si"><div class="si-dot m"></div><div><strong>Design Specification Package</strong></div></div>
+        <div class="si"><div class="si-dot m"></div><div><strong>Material selections &amp; vendors</strong></div></div>
+        <div class="si"><div class="si-dot m"></div><div><strong>Appliance selections &amp; specifications</strong></div></div>
+        <div class="si"><div class="si-dot m"></div><div><strong>Built-in fabrication &amp; delivery</strong></div></div>
+        <div class="si"><div class="si-dot m"></div><div><strong>Designer on-site weekly</strong></div></div>
+      </div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-h">Design Timeline</div>
+    <div class="card-b">
+      <p style="font-size:14px;line-height:1.65;color:var(--text);margin-bottom:12px;">Every interior designer consulted&mdash;without exception&mdash;confirmed: <strong style="color:var(--ink);">two months minimum</strong> for a complete Design Specification Package at this scope. Four stories of kitchens, bathrooms, millwork, and custom built-ins. Material sourcing, vendor coordination, lead-time management, detailed installation specs.</p>
+      <p style="font-size:14px;line-height:1.65;color:var(--text);margin-bottom:14px;">The construction stop through mid-May is the <strong style="color:var(--ink);">industry-standard professional timeline</strong>&mdash;not a negotiating position. It ensures that when construction resumes, you have one comprehensive, final spec with zero ambiguity.</p>
+      <div class="co co-g"><b>What this means for you:</b> No mid-build changes. No change orders. No back-and-forth. One complete Design Specification Package before a single hammer swings. Clean execution from day one.</div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-h">Schedule</div>
+    <div class="card-b" style="padding-top:4px;">
+      <div class="tl"><div class="tl-d">March 2026</div><div><div class="tl-t">Contract Signing</div><div class="tl-x">Deposit paid. Construction pauses. Design begins immediately.</div></div></div>
+      <div class="tl"><div class="tl-d">Mar &mdash; Mid-May</div><div><div class="tl-t">Design Period (~2 months)</div><div class="tl-x">Industry standard. Designer retained. Full property access.</div></div></div>
+      <div class="tl"><div class="tl-d">May 30</div><div><div class="tl-t">Price Finalized</div><div class="tl-x">Spec delivered. PP locked. Financing arranged.</div></div></div>
+      <div class="tl"><div class="tl-d">Mid-May &mdash; Aug</div><div><div class="tl-t">Construction</div><div class="tl-x">Build to spec. Procure materials and appliances (FC first, WC Deposit for overages). Designer verifies weekly.</div></div></div>
+      <div class="tl"><div class="tl-d">August 31</div><div><div class="tl-t">Target Close</div><div class="tl-x">Walk-through. CO. Close.</div></div></div>
+      <div class="tl"><div class="tl-d">September 30</div><div><div class="tl-t">Hard Deadline</div><div class="tl-x">Buyer covers carry ($15K/mo) for buyer delays.</div></div></div>
+    </div>
+  </div>
+  <div class="cta">
+    <h2>Full price. Capital on tap. Ready to close.</h2>
+    <p>Prepared buyer. Full asking with upside. $575K in escrow at signing, available as you need it. Same work, different spec, funded by buyer. Minimal risk, maximum certainty.</p>
+  </div>
+</div>
+</div>
+</div>
+<script>
+const ids=['overview','why','ready','terms','scope'];
+function go(id,btn,cls){
+  document.querySelectorAll('.panel').forEach(p=>p.classList.remove('on'));
+  document.querySelectorAll('.sb-btn,.mob-tab').forEach(b=>b.classList.remove('on'));
+  document.getElementById('p-'+id).classList.add('on');
+  // Sync both navs
+  const idx=ids.indexOf(id);
+  document.querySelectorAll('.sb-btn').forEach((b,i)=>{if(i===idx)b.classList.add('on');});
+  document.querySelectorAll('.mob-tab').forEach((b,i)=>{if(i===idx)b.classList.add('on');});
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+</script>
 </body>
 </html>
